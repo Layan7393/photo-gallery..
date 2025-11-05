@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accessible Interactive Photo Gallery</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    figure {
+      width: 250px;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      background-color: white;
+      padding: 10px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    figure:hover, figure:focus {
+      transform: scale(1.05);
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      outline: 2px solid #0078D7;
+    }
+    img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    figcaption {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: #555;
+    }
+  </style>
+</head>
+<body onload="addTabFocus()">
+  <h1>My Accessible Interactive Photo Gallery</h1>
+
+  <div class="gallery">
+    <figure>
+      <img src="https://picsum.photos/id/1015/400/250" alt="Mountain landscape under cloudy sky">
+      <figcaption>Mountain View</figcaption>
+    </figure>
+    <figure>
+      <img src="https://picsum.photos/id/1016/400/250" alt="Calm lake surrounded by trees">
+      <figcaption>Peaceful Lake</figcaption>
+    </figure>
+    <figure>
+      <img src="https://picsum.photos/id/1019/400/250" alt="City skyline at sunset">
+      <figcaption>City Sunset</figcaption>
+    </figure>
+    <figure>
+      <img src="https://picsum.photos/id/1020/400/250" alt="Forest with tall green trees">
+      <figcaption>Forest Path</figcaption>
+    </figure>
+    <figure>
+      <img src="https://picsum.photos/id/1024/400/250" alt="Dog sitting on a field">
+      <figcaption>Friendly Dog</figcaption>
+    </figure>
+    <figure>
+      <img src="https://picsum.photos/id/1025/400/250" alt="Beach view with blue ocean">
+      <figcaption>Ocean Breeze</figcaption>
+    </figure>
+  </div>
+
+  <script>
+    const figures = document.querySelectorAll('figure');
+
+    figures.forEach((figure) => {
+      figure.addEventListener('mouseover', () => {
+        figure.style.borderColor = '#0078D7';
+        console.log('Mouse entered image');
+      });
+
+      figure.addEventListener('mouseleave', () => {
+        figure.style.borderColor = '#ddd';
+        console.log('Mouse left image');
+      });
+
+      figure.addEventListener('focus', () => {
+        figure.style.borderColor = '#0078D7';
+        console.log('Image focused');
+      });
+
+      figure.addEventListener('blur', () => {
+        figure.style.borderColor = '#ddd';
+        console.log('Image blurred');
+      });
+    });
+
+    function addTabFocus() {
+      console.log('Page loaded - adding tabindex attributes');
+      for (let i = 0; i < figures.length; i++) {
+        figures[i].setAttribute('tabindex', '0');
+      }
+    }
+  </script>
+</body>
+</html>
